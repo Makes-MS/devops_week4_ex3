@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: go-demo-cron
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: go-demo-cron-container
+            image: denvasyliev/go-demo-app:latest
+            command: ["/app/go-demo-app", "--task=cleanup"]
+          restartPolicy: OnFailure

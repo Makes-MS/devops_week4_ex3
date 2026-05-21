@@ -1,0 +1,12 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: go-demo-one-time-job
+spec:
+  template:
+    spec:
+      containers:
+      - name: migration-container
+        image: denvasyliev/go-demo-app:latest
+        command: ["/app/go-demo-app", "--mode=migrate"]
+      restartPolicy: OnFailure

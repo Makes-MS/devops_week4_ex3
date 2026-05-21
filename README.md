@@ -1,0 +1,17 @@
+# DevOps Prompt Engineering Portfolio
+
+This repository contains a collection of Kubernetes manifests generated using AI-driven automation via the `kubectl-ai` plugin. It demonstrates how precise prompt engineering can streamline Infrastructure as Code (IaC) development for continuous deployment.
+
+## Implementation Matrix
+
+| NAME | PROMPT | DESCRIPTION | EXAMPLE |
+| :--- | :--- | :--- | :--- |
+| **app.yaml** | `Create a Kubernetes Deployment named "go-demo-app" with 3 replicas. The container should use the image "denvasyliev/go-demo-app:latest" and expose port 8080. Also, create a Service of type ClusterIP targeting this deployment on port 8080.` | Basic deployment and service structure for the Go application to ensure high availability. | [Link](./yaml/app.yaml) |
+| **app-livenessProbe.yaml** | `Update the "go-demo-app" deployment to include a livenessProbe for the container. It should use an HTTP GET request on path "/healthz" and port 8080. Set initialDelaySeconds to 5 and periodSeconds to 10.` | Configures self-healing capabilities by checking if the application container is still alive. | [Link](./yaml/app-livenessProbe.yaml) |
+| **app-readinessProbe.yaml** | `Modify the "go-demo-app" deployment to add a readinessProbe using HTTP GET on path "/ready" and port 8080. Configure it with initialDelaySeconds of 10 and periodSeconds of 5.` | Ensures traffic is only routed to the pod once the application has fully initialized. | [Link](./yaml/app-readinessProbe.yaml) |
+| **app-volumeMounts.yaml** | `Create a Kubernetes Deployment for "go-demo-app" that mounts an EmptyDir volume named "app-data" at the path "/app/storage" inside the container.` | Demonstrates ephemeral storage allocation and mounting filesystem volumes inside the pod. | [Link](./yaml/app-volumeMounts.yaml) |
+| **app-cronjob.yaml** | `Create a Kubernetes CronJob named "go-demo-cron" that runs every 5 minutes ("*/5 * * * *"). The job should run a pod with the "denvasyliev/go-demo-app:latest" image and execute the command ["/app/go-demo-app", "--task=cleanup"].` | Schedules periodic automated tasks using standard crontab syntax. | [Link](./yaml/app-cronjob.yaml) |
+| **app-job.yaml** | `Create a Kubernetes Job named "go-demo-one-time-job" that runs a single pod using "denvasyliev/go-demo-app:latest" image to execute database migrations. Set restartPolicy to OnFailure.` | Runs a reliable, finite one-off task that terminates successfully upon completion. | [Link](./yaml/app-job.yaml) |
+| **app-multicontainer.yaml** | `Create a Kubernetes Pod named "go-demo-multi" with two containers: a primary container using "denvasyliev/go-demo-app:latest" on port 8080, and a sidecar logging container using "alpine" that runs a tail command.` | Implements the sidecar pattern for decoupled logging or proxying capabilities. | [Link](./yaml/app-multicontainer.yaml) |
+| **app-resources.yaml** | `Modify the "go-demo-app" container resources. Set CPU requests to "100m" and memory requests to "128Mi". Set CPU limits to "500m" and memory limits to "256Mi".` | Enforces resource quotas to ensure cluster stability and prevent noisy-neighbor issues. | [Link](./yaml/app-resources.yaml) |
+| **app-secret-env.yaml** | `Create a Kubernetes Secret named "app-credentials" with a literal key "DB_PASSWORD" set to "supersecret". Then, create a Deployment that injects this secret value into the container as an environment variable named "DATABASE_URL".` | Secures sensitive configuration data and injects it safely at runtime. | [Link](./yaml/app-secret-env.yaml) |
