@@ -22,4 +22,4 @@ spec:
           mountPath: /app/storage
       volumes:
       - name: app-data
-          emptyDir: {}
+        emptyDir: {}

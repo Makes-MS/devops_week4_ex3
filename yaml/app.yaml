@@ -19,16 +19,3 @@ spec:
         image: denvasyliev/go-demo-app:latest
         ports:
         - containerPort: 8080
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: go-demo-app
-spec:
-  type: ClusterIP
-  selector:
-    app: go-demo-app
-  ports:
-  - protocol: TCP
-    port: 8080
-    targetPort: 8080
